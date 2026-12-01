@@ -18,7 +18,11 @@ class ControllerExceptionWrapper extends Exception
         public array      $context = [],
     )
     {
-
+        parent::__construct(
+            sprintf('%s: %s in %s::%s()', $originalException::class, $originalException->getMessage(), $controller, $action),
+            0,
+            $originalException,
+        );
     }
 
 }
